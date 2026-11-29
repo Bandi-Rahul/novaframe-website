@@ -14,13 +14,13 @@ A video-first digital marketing agency for local businesses (shops, restaurants,
 - **Vision:** To be the most trusted creative growth partner for local businesses, starting in Andhra Pradesh and Telangana and growing across India, helping every great business get seen.
 - **Mission:** We help local businesses grow through honest, high-quality videos, websites and digital marketing, delivered by one friendly team that shares real numbers every month.
 
-## Team (four people)
-- **Joshua**: video shooting, equipment care.
-- **Hemanth**: editing and creative direction, editing templates, delivery timelines.
-- **Dhathri**: presenter on camera and scriptwriter; usually the first point of contact.
+## Team (three people)
+- **Hemanth**: filming, editing and creative direction, editing templates, delivery timelines.
+- **Dhathri**: marketing lead; presenter on camera and scriptwriter; usually the first point of contact.
 - **Rahul**: websites and tech (also the repo owner).
 
-Rohith was added to the team once and then removed on request. Do not add him back unless asked.
+Joshua was on the team and was removed on request (2026-11-29); he now appears nowhere on the site. Rohith was added once and then removed too. Do not add either back unless asked.
+
 
 ## Offer (as shown on the site)
 - **Starter Content**: from ₹16,000/month. 8 short videos (Reels and Shorts), scripting, shooting, editing, captions, posting, monthly summary.
