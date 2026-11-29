@@ -23,9 +23,9 @@ A video-first digital marketing agency for local businesses (shops, restaurants,
 Rohith was added to the team once and then removed on request. Do not add him back unless asked.
 
 ## Offer (as shown on the site)
-- **Starter Content**: from ₹8,000/month. 8 short videos (Reels and Shorts), scripting, shooting, editing, captions, posting, monthly summary.
-- **Growth**: from ₹18,000/month. 12 short videos with Dhathri presenting where it fits, content calendar, Instagram and YouTube posting, basic Meta ads management, monthly report.
-- **Digital Presence**: from ₹12,000 one time. 4 to 5 page mobile-friendly website, WhatsApp button, Google Maps, basic SEO and Google Business Profile setup. Optional hosting and care from ₹500/month.
+- **Starter Content**: from ₹16,000/month. 8 short videos (Reels and Shorts), scripting, shooting, editing, captions, posting, monthly summary.
+- **Growth**: from ₹36,000/month. 12 short videos with Dhathri presenting where it fits, content calendar, Instagram and YouTube posting, basic Meta ads management, monthly report.
+- **Digital Presence**: from ₹24,000 one time. 4 to 5 page mobile-friendly website, WhatsApp button, Google Maps, basic SEO and Google Business Profile setup. Optional hosting and care from ₹500/month.
 - Launch offer: 50% off the first month for the first few clients, in return for an honest testimonial and permission to show the work.
 - Rules stated on the site: extra videos, added revisions and on-location shoots cost extra; Meta ad budget is paid by the client directly to Meta; monthly packages paid in advance; websites 50% upfront and 50% on delivery; the client owns finished videos and the website after full payment, Novaframe keeps raw footage and project files and may show the work in its portfolio unless told otherwise in writing; **no promise of followers or sales**, monthly numbers are shared instead.
 - Process: one shoot day a month (batch filming, 8 to 12 videos). Week 1 shoot, week 2 edit, week 3 revise and post, week 4 report.
@@ -41,7 +41,7 @@ Rohith was added to the team once and then removed on request. Do not add him ba
 - `New folder/`: a teammate's files (voiceover PDF and a storyboard image). Do not commit changes to it.
 
 ## The site (`site/index.html`)
-Sections, in order: sticky header, hero ("Your shop is great. Let's make sure people see it."), promise strip, Packages (`#services`), Where and how we work (`#area`), How a month works (`#process`), Our first Reel (`#first-reel`), The team (`#team`), FAQ (`#faq`), Contact (`#contact`), footer.
+Sections, in order: sticky header, hero ("Your business is great. Let's make sure people see it."), promise strip, Packages (`#services`), Where and how we work (`#area`), How a month works (`#process`), Our first Reel (`#first-reel`), The team (`#team`), FAQ (`#faq`), Contact (`#contact`), footer.
 
 - **Look:** a small film studio feel. Warm paper (#F6F1E8), near-black ink (#17130E), marigold accent (#E9A100, fills only) and kumkum red (#B3261E) for the rare accent text. Light theme only. Fonts: Anek Telugu (headings) and Hind Guntur (body); both cover Latin and Telugu. All colours are CSS variables at the top of the stylesheet. The logo's corner brackets (`.framed`) are the one brand device, used on the hero Reel frame, the Reel slot and the team portraits. Two dark bands: the Reel section and the footer. Rules and whitespace instead of bordered cards. A palette B (white, navy ink, blue accent) is described in `TASK-redesign.md` if the blue logo is kept.
 - **Logo:** four corner brackets around a four-point blue star, then the word Novaframe. Logo files (SVG and PNG, light and dark, icon and full logo) were made and sent separately; they are not necessarily in this repo.
@@ -52,7 +52,7 @@ Sections, in order: sticky header, hero ("Your shop is great. Let's make sure pe
 - Telugu appears in the hero, the language section and two FAQ answers, as well as in the design canvas Reel switch.
 
 ## Voiceover scripts (version 3)
-Five scripts in English, Tinglish and Telugu: Main launch Reel (30s), Scroll stopper (20s), The three-second test (20s), Founder voice (30s), Brand film (60s). They lead with one concrete image, one idea each, and end with the free sample Reel and "Frame your growth." Script 1 has swappable opening lines for restaurant, boutique, salon, gym and any shop (English and Tinglish only; Telugu hooks still need writing). Word and PDF versions were produced separately; the markdown in `scripts/` may be an older version, so check.
+Five scripts in English, Tinglish and Telugu: Main launch Reel (30s), Scroll stopper (20s), The three-second test (20s), Founder voice (30s), Brand film (60s). They lead with one concrete image, one idea each, and end with the free sample Reel and "Frame your growth." Script 1 has swappable opening lines for restaurant, boutique, salon, gym and any business (English and Tinglish only; Telugu hooks still need writing). Word and PDF versions were produced separately; the markdown in `scripts/` may be an older version, so check.
 
 ## Research findings that shaped decisions (summary)
 - Page structure, pricing display, process and tone already match or beat the Indian agency sites sampled. The real gaps are **proof of work and the contact path**, not layout.
