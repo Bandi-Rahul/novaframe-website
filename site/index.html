@@ -33,9 +33,24 @@
 }
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
+/* Quiet motion: one hero entrance on load, small hover and press feedback. All off for reduced motion. */
+@keyframes rise{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+.hero .wrap>div:first-child>*{animation:rise .7s cubic-bezier(.2,.7,.2,1) both}
+.hero .wrap>div:first-child>*:nth-child(2){animation-delay:.08s}
+.hero .wrap>div:first-child>*:nth-child(3){animation-delay:.16s}
+.hero .wrap>div:first-child>*:nth-child(4){animation-delay:.24s}
+.hero .wrap>div:first-child>*:nth-child(n+5){animation-delay:.32s}
+.hero .reelframe{animation:rise .8s .2s cubic-bezier(.2,.7,.2,1) both}
+.btn{transition:background-color .15s,border-color .15s,transform .1s}
+.btn:active{transform:translateY(1px)}
+.pkg{transition:transform .2s}
+@media (hover:hover){.pkg:hover{transform:translateY(-2px)}}
 @media (prefers-reduced-motion:reduce){
   html{scroll-behavior:auto}
   .bar b{animation:none;transform:scaleX(.6)}
+  .hero .wrap>div:first-child>*,.hero .reelframe{animation:none}
+  .btn,.pkg{transition:none}
+  .btn:active,.pkg:hover{transform:none}
 }
 body{background:var(--paper);color:var(--ink);font:400 1.0625rem/1.65 var(--font-body);-webkit-font-smoothing:antialiased}
 body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:30;background:var(--paper)}
@@ -158,10 +173,6 @@ nav a:hover{text-decoration:underline;text-underline-offset:6px;text-decoration-
 .card h3{font-size:1rem;color:var(--muted);font-weight:600;margin-bottom:10px;letter-spacing:0}
 .card p{color:var(--muted)}
 .card .big{font:700 clamp(1.7rem,3.2vw,2.3rem)/1.1 var(--font-display);letter-spacing:-0.02em;color:var(--ink);margin-bottom:14px;display:block}
-.sample{position:relative;margin-top:24px;padding-left:48px;font:600 1.25rem/1.4 var(--font-display);color:var(--ink)}
-.sample::before{content:"\201C";position:absolute;left:0;top:-.1em;font:700 4rem/1 var(--font-display);color:var(--accent)}
-.sample small{display:block;font:400 .875rem/1.3 var(--font-body);color:var(--muted);margin-bottom:6px}
-.sample.te{font-family:var(--font-display);line-height:1.6}
 
 /* process */
 .steps{list-style:none;margin:56px 0 0;padding:0;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:28px;counter-reset:s}
@@ -388,19 +399,12 @@ footer .wrap>.foot-tag{flex:1 0 100%}
   <section id="area">
     <div class="wrap">
       <h2>Local to Andhra Pradesh and Telangana</h2>
-      <p class="lede">We work with businesses across both states, in the language your customers speak.</p>
+      <p class="lede">We work with businesses across both states.</p>
       <div class="area">
         <div class="card">
           <h3>Where</h3>
           <span class="big">Andhra Pradesh and Telangana</span>
           <p>Tell us your town in the form below. For shoots outside our nearest area, we confirm any travel cost on the first call, before you agree to anything.</p>
-        </div>
-        <div class="card">
-          <h3>Language</h3>
-          <span class="big te">తెలుగు · English · Tinglish</span>
-          <p>Scripts, on-screen captions and voice are written in the language you pick. Tinglish means Telugu and English mixed, the way people really talk on Instagram.</p>
-          <div class="sample"><small>Same line, Tinglish</small>Mee business chala bagundi. Ippudu andariki telisela cheddam.</div>
-          <div class="sample te" lang="te"><small>Same line, Telugu</small>మీ బిజినెస్ చాలా బాగుంది. ఇప్పుడు అందరికీ తెలిసేలా చేద్దాం.</div>
         </div>
       </div>
     </div>
@@ -424,7 +428,7 @@ footer .wrap>.foot-tag{flex:1 0 100%}
         <li>
           <span class="wk">Week 2</span>
           <h3>Edit</h3>
-          <p>Hemanth cuts the footage, adds captions and sends you drafts. We ask for feedback within 48 hours.</p>
+          <p>Hemanth cuts the footage, adds captions and sends you drafts. We ask for your feedback on each draft.</p>
         </li>
         <li>
           <span class="wk">Week 3</span>
@@ -461,7 +465,7 @@ footer .wrap>.foot-tag{flex:1 0 100%}
         <div class="beat"><span class="t">0:00 to 0:03</span><span class="v">A thin white frame draws itself on black</span><p class="l">"Your business is great."</p></div>
         <div class="beat"><span class="t">0:03 to 0:08</span><span class="v">A soft spark sound; the frame glows</span><p class="l">"But if people can't find it online, they walk past it."</p></div>
         <div class="beat"><span class="t">0:08 to 0:10</span><span class="v">Beat drop: the frame flashes gold</span><p class="l">"We're Novaframe, a local team."</p></div>
-        <div class="beat"><span class="t">0:10 to 0:20</span><span class="v">Reels, website, posting and monthly numbers appear around a phone and a laptop</span><p class="l">"We shoot, edit and post Reels that bring customers to your door. Videos, a website, posting: all from one team."</p></div>
+        <div class="beat"><span class="t">0:10 to 0:20</span><span class="v">Reels, website, posting and monthly numbers appear around a phone and a laptop</span><p class="l">"We shoot, edit and post Reels that help people find you. Videos, a website, posting: all from one team."</p></div>
         <div class="beat"><span class="t">0:20 to 0:25</span><span class="v">The frame fills with real shots of a local business, then zooms out to many frames</span><p class="l">"Want a free sample Reel?"</p></div>
         <div class="beat"><span class="t">0:25 to 0:30</span><span class="v">Logo reveal: Novaframe. Frame your growth.</span><p class="l">"Novaframe. Frame your growth. Link in bio."</p></div>
       </div>
@@ -726,8 +730,12 @@ var CONFIG = { whatsapp: "918309894930", instagram: "", email: "" };
   var pause = document.getElementById("pause");
   var reduceMotion = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   var paused = false, hold = false, pos = 0, last = 0, resumeAt = 0;
-  function half() { var d = track.querySelector(".dup"); return d ? d.offsetLeft : 0; }
-  function stepPx() { var c = track.querySelector(".person"); return c ? c.getBoundingClientRect().width + 20 : 300; }
+  function half() { var d = track.querySelector(".dup"); return d ? d.offsetLeft - track.firstElementChild.offsetLeft : 0; }
+  function stepPx() {
+    var c = track.querySelector(".person");
+    var gap = parseFloat(getComputedStyle(track).columnGap) || 28;
+    return c ? c.getBoundingClientRect().width + gap : 300;
+  }
   function go(dir) {
     var h = half();
     if (!reduceMotion && h) {
@@ -744,12 +752,14 @@ var CONFIG = { whatsapp: "918309894930", instagram: "", email: "" };
     pause.setAttribute("aria-pressed", paused ? "true" : "false");
     pause.textContent = paused ? "Play" : "Pause";
   });
-  rail.addEventListener("mouseenter", function () { hold = true; });
-  rail.addEventListener("mouseleave", function () { hold = false; });
+  rail.addEventListener("pointerenter", function (e) { if (e.pointerType === "mouse") hold = true; });
+  rail.addEventListener("pointerleave", function (e) { if (e.pointerType === "mouse") hold = false; });
   rail.addEventListener("focusin", function () { hold = true; });
   rail.addEventListener("focusout", function () { hold = false; });
   rail.addEventListener("touchstart", function () { hold = true; }, { passive: true });
-  rail.addEventListener("touchend", function () { hold = false; resumeAt = performance.now() + 3000; }, { passive: true });
+  function touchDone() { hold = false; resumeAt = performance.now() + 3000; }
+  rail.addEventListener("touchend", touchDone, { passive: true });
+  rail.addEventListener("touchcancel", touchDone, { passive: true });
   function tick(t) {
     var dt = Math.min(t - last, 64) / 1000; last = t;
     var h = half();

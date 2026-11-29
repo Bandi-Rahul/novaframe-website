@@ -25,7 +25,7 @@ Rohith was added to the team once and then removed on request. Do not add him ba
 ## Offer (as shown on the site)
 - **Starter Content**: from ₹16,000/month. 8 short videos (Reels and Shorts), scripting, shooting, editing, captions, posting, monthly summary.
 - **Growth**: from ₹36,000/month. 12 short videos with Dhathri presenting where it fits, content calendar, Instagram and YouTube posting, basic Meta ads management, monthly report.
-- **Digital Presence**: from ₹24,000 one time. 4 to 5 page mobile-friendly website, WhatsApp button, Google Maps, basic SEO and Google Business Profile setup. Optional hosting and care from ₹500/month.
+- **Digital Presence**: from ₹24,000 one time. 4 to 5 page mobile-friendly website, WhatsApp button, Google Maps, basic SEO and Google Business Profile setup. Optional hosting and care from ₹1,000/month.
 - Launch offer: 50% off the first month for the first few clients, in return for an honest testimonial and permission to show the work.
 - Rules stated on the site: extra videos, added revisions and on-location shoots cost extra; Meta ad budget is paid by the client directly to Meta; monthly packages paid in advance; websites 50% upfront and 50% on delivery; the client owns finished videos and the website after full payment, Novaframe keeps raw footage and project files and may show the work in its portfolio unless told otherwise in writing; **no promise of followers or sales**, monthly numbers are shared instead.
 - Process: one shoot day a month (batch filming, 8 to 12 videos). Week 1 shoot, week 2 edit, week 3 revise and post, week 4 report.
