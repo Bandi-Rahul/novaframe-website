@@ -87,6 +87,14 @@ body{margin:0}
 .nf .promises{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:32px}
 .nf .promises h3{font-size:1.25rem;margin-bottom:8px}
 .nf .promises p{color:var(--muted)}
+.nf .facts{list-style:none;margin:40px 0 0;padding:28px 0 0;border-top:1px solid var(--line);display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,150px),1fr));gap:24px}
+.nf .facts b{display:block;font:700 2rem/1 var(--font-display);letter-spacing:-0.02em;color:var(--cobalt)}
+.nf .facts span{display:block;margin-top:8px;font:500 12px/1.35 var(--font-mono);letter-spacing:.05em;text-transform:uppercase;color:var(--muted)}
+.nf .resp{margin-top:32px;font:700 clamp(1.2rem,2.6vw,1.6rem)/1.25 var(--font-display);letter-spacing:-0.01em;max-width:none}
+.nf .resp span{color:var(--cobalt)}
+.nf .why{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:24px 40px;margin-bottom:56px;padding-bottom:40px;border-bottom:1px solid var(--line)}
+.nf .why h3{font:500 12px/1 var(--font-mono);letter-spacing:.09em;text-transform:uppercase;color:var(--muted);margin-bottom:12px}
+.nf .why p{font:500 1.15rem/1.45 var(--font-display);max-width:44ch}
 .nf .pkgs{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:20px;margin-top:40px}
 .nf .pkg{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:28px;display:flex;flex-direction:column;gap:16px;min-width:0}
 .nf .pkg h3{font-size:1.4rem}
@@ -208,7 +216,7 @@ body{margin:0}
       <div>
         <span class="eyebrow">Video marketing for local businesses in Andhra Pradesh and Telangana</span>
         <h1>Your shop is great. Let's make sure people see it.</h1>
-        <p class="lede">Novaframe is five friends who shoot, edit, present and build websites for local businesses. One team handles your Reels, your site and your posting, so you only explain your business once.</p>
+        <p class="lede">Novaframe is four friends who shoot, edit, present and build websites for local businesses. One team handles your Reels, your site and your posting, so you only explain your business once.</p>
         <p class="te" lang="te" style="margin-top:14px;font-size:1.1rem;font-weight:700">మీ షాప్ చాలా బాగుంది. ఇప్పుడు అందరికీ తెలిసేలా చేద్దాం.</p>
         <div class="cta-row">
           <a class="btn btn-primary" href="#contact">Get a free sample Reel</a>
@@ -262,6 +270,14 @@ body{margin:0}
           <p>We can't promise followers or sales. Every month we show you the numbers and tell you what we'd do next.</p>
         </div>
       </div>
+      <ul class="facts" aria-label="Novaframe at a glance">
+        <li><b>4</b><span>people, one team</span></li>
+        <li><b>1</b><span>shoot day a month</span></li>
+        <li><b>8 to 12</b><span>videos from each shoot</span></li>
+        <li><b>3</b><span>languages: Telugu, English, Tinglish</span></li>
+        <li><b>2</b><span>states: Andhra Pradesh and Telangana</span></li>
+      </ul>
+      <p class="resp">Not just our work. <span>Our responsibility.</span></p>
     </div>
   </section>
 
@@ -375,7 +391,7 @@ body{margin:0}
     <div class="wrap">
       <span class="eyebrow">Our first Reel</span>
       <h2>The first one we're making is for ourselves</h2>
-      <p class="lede">Thirty seconds, six beats. Here is the script for our own intro Reel, so you can see how we think before we film yours. Switch the language to see how it reads.</p>
+      <p class="lede">Thirty seconds, six beats, built around one idea: every business starts as a blank frame. Here is the script for our own intro Reel, so you can see how we think before we film yours. Switch the language to see how it reads.</p>
       <div class="langs" role="group" aria-label="Script language">
         <sc-for list="{{langs}}" as="l" hint-placeholder-count="3">
           <button type="button" class="{{l.cls}}" aria-pressed="{{l.pressed}}" onClick="{{l.pick}}">{{l.label}}</button>
@@ -391,7 +407,7 @@ body{margin:0}
         </div>
       </div>
       <div class="timeline" aria-hidden="true">
-        <span style="flex:3"></span><span style="flex:5"></span><span style="flex:7"></span><span style="flex:7"></span><span style="flex:6"></span><span style="flex:2"></span>
+        <span style="flex:3"></span><span style="flex:5"></span><span style="flex:2"></span><span style="flex:10"></span><span style="flex:5"></span><span style="flex:5"></span>
       </div>
       <p class="tl-note">Each bar's length shows how much of the 30 seconds that beat takes.</p>
       <div class="beats">
@@ -404,10 +420,20 @@ body{margin:0}
 
   <section id="team">
     <div class="wrap">
+      <div class="why">
+        <div>
+          <h3>Our vision</h3>
+          <p>To be the most trusted creative growth partner for local businesses, starting in Andhra Pradesh and Telangana and growing across India, helping every great business get seen.</p>
+        </div>
+        <div>
+          <h3>Our mission</h3>
+          <p>We help local businesses grow through honest, high-quality videos, websites and digital marketing, delivered by one friendly team that shares real numbers every month.</p>
+        </div>
+      </div>
       <span class="eyebrow">The team</span>
       <div class="rail-head">
         <div>
-          <h2>Five people, one small studio</h2>
+          <h2>Four people, one small studio</h2>
           <p class="lede">We are a young team and we'd rather you know exactly who is working on your business.</p>
         </div>
         <div class="rail-btns" style="align-items:center"><button class="rail-btn" type="button" aria-label="Previous person" onClick="{{railPrev}}">
@@ -444,12 +470,6 @@ body{margin:0}
           <div class="role">Websites and tech</div>
           <p>Builds your website and sets up your domain, email, analytics and ad accounts.</p>
         </div>
-        <div class="person">
-          <div class="mono" aria-hidden="true">Ro</div>
-          <h3>Rohith</h3>
-          <div class="role">[ROHITH'S ROLE]</div>
-          <p>[One line on what Rohith does for clients.]</p>
-        </div>
 <div class="person dup" aria-hidden="true">
           <div class="mono" aria-hidden="true">J</div>
           <h3>Joshua</h3>
@@ -473,12 +493,6 @@ body{margin:0}
           <h3>Rahul</h3>
           <div class="role">Websites and tech</div>
           <p>Builds your website and sets up your domain, email, analytics and ad accounts.</p>
-        </div>
-        <div class="person dup" aria-hidden="true">
-          <div class="mono" aria-hidden="true">Ro</div>
-          <h3>Rohith</h3>
-          <div class="role">[ROHITH'S ROLE]</div>
-          <p>[One line on what Rohith does for clients.]</p>
         </div>
       </div>
       </div>
@@ -623,7 +637,7 @@ body{margin:0}
         <li><a href="#contact">Contact</a></li>
       </ul>
     </nav>
-    <span>Video-first marketing for local businesses in Andhra Pradesh and Telangana. © 2026 Novaframe</span>
+    <span>Novaframe. Frame your growth. Not just our work. Our responsibility. © 2026</span>
   </div>
 </footer>
 </div>
@@ -673,12 +687,12 @@ class Component extends DCLogic {
   componentWillUnmount() { if (this._stopRail) this._stopRail(); }
   renderVals() {
     const s = this.state;
-    const T = ['0:00 to 0:03', '0:03 to 0:08', '0:08 to 0:15', '0:15 to 0:22', '0:22 to 0:28', '0:28 to 0:30'];
-    const V = ['Close-up, straight to camera', 'Quick cuts of a local shop, then an empty Instagram page', 'Clips of us shooting and editing', 'A website on a laptop, then a Reel on a phone', 'Back to Dhathri, smiling', 'End card with our logo and handle'];
+    const T = ['0:00 to 0:03', '0:03 to 0:08', '0:08 to 0:10', '0:10 to 0:20', '0:20 to 0:25', '0:25 to 0:30'];
+    const V = ['A thin white frame draws itself on black', 'A soft spark sound; the frame glows', 'Beat drop: the frame flashes gold', 'Reels, website, posting and monthly numbers appear around a phone and a laptop', 'The frame fills with real shots of a local shop, then zooms out to many frames', 'Logo reveal: Novaframe. Frame your growth.'];
     const L = {
-      en: ['"Be honest. When did your business last post a video?"', '"Your food, your service, your shop is amazing. But online, nobody can see it."', '"We\'re Novaframe. We shoot, edit and post Reels that bring customers through your door."', '"Videos, a website and posting, all by one local team."', '"Want a free sample Reel for your business?"', '"DM us SAMPLE on Instagram."'],
-      ting: ['"Nijam cheppandi. Mee business lo last video eppudu post chesaru?"', '"Mee food, service, shop anni adhirindi. Kani online lo evaru chudatledu."', '"Memu Novaframe. Customers ni mee shop ki techche Reels memey shoot chesi, edit chesi, post chestham."', '"Videos, website, posting. Anni oke local team nundi."', '"Mee business ki free sample Reel kavala?"', '"Instagram lo SAMPLE ani DM cheyandi."'],
-      te: ['"నిజం చెప్పండి. మీ బిజినెస్‌లో చివరిసారి వీడియో ఎప్పుడు పెట్టారు?"', '"మీ ఫుడ్, మీ సర్వీస్, మీ షాప్ అదిరిపోతాయి. కానీ ఆన్‌లైన్‌లో ఎవరికీ కనిపించడం లేదు."', '"మేము నోవాఫ్రేమ్. కస్టమర్లను మీ షాప్‌కి తెచ్చే రీల్స్ మేమే షూట్ చేసి, ఎడిట్ చేసి, పోస్ట్ చేస్తాం."', '"వీడియోలు, వెబ్‌సైట్, పోస్టింగ్. అన్నీ ఒకే లోకల్ టీమ్ నుంచి."', '"మీ బిజినెస్‌కి ఫ్రీ శాంపిల్ రీల్ కావాలా?"', '"ఇన్‌స్టాగ్రామ్‌లో SAMPLE అని DM చేయండి."']
+      en: ['"Your shop is great."', '"But if people can\'t find it online, they walk past it."', '"We\'re Novaframe, a local team."', '"We shoot, edit and post Reels that bring customers to your door. Videos, a website, posting: all from one team."', '"Want a free sample Reel?"', '"Novaframe. Frame your growth. Link in bio."'],
+      ting: ['"Mee shop super."', '"Kani online lo evaru chudakapothe, customers raru."', '"Memu Novaframe, oka local team."', '"Mee business ki Reels shoot chesi, edit chesi, post chestham. Videos, website, posting, anni oke team."', '"Free sample Reel kavala?"', '"Novaframe. Frame your growth. Link bio lo undi."'],
+      te: ['"మీ షాప్ సూపర్."', '"కానీ ఆన్‌లైన్‌లో ఎవరికీ కనిపించకపోతే, కస్టమర్లు రారు."', '"మేము నోవాఫ్రేమ్, ఒక లోకల్ టీమ్."', '"మీ బిజినెస్ కోసం రీల్స్ షూట్ చేసి, ఎడిట్ చేసి, పోస్ట్ చేస్తాం. వీడియోలు, వెబ్‌సైట్, పోస్టింగ్, అన్నీ ఒకే టీమ్."', '"ఫ్రీ శాంపిల్ రీల్ కావాలా?"', '"నోవాఫ్రేమ్. మీ ఎదుగుదలకు ఫ్రేమ్ వేద్దాం. లింక్ బయోలో ఉంది."']
     };
     const langs = [['en', 'English'], ['ting', 'Tinglish'], ['te', 'తెలుగు']].map(([id, label]) => ({
       label, pressed: s.lang === id, cls: s.lang === id ? 'chip chip-soft' : 'chip',
