@@ -1,0 +1,74 @@
+---
+import Base from '../layouts/Base.astro';
+import Packages from '../components/Packages.astro';
+import Faq from '../components/Faq.astro';
+import Cta from '../components/Cta.astro';
+
+const offer = (name: string, price: number, extra = {}) => ({
+  '@type': 'Offer',
+  priceCurrency: 'INR',
+  price,
+  priceSpecification: { '@type': 'PriceSpecification', priceCurrency: 'INR', minPrice: price, ...extra },
+  itemOffered: { '@type': 'Service', name },
+});
+const catalog = {
+  '@context': 'https://schema.org',
+  '@type': 'OfferCatalog',
+  name: 'Novaframe packages',
+  itemListElement: [
+    offer('Starter Content', 16000, { unitText: 'MON' }),
+    offer('Growth', 36000, { unitText: 'MON' }),
+    offer('Digital Presence', 24000),
+  ],
+};
+---
+<Base
+  title="Pricing | Novaframe"
+  description="Starter Content from ₹16,000 a month, Growth from ₹36,000 a month and Digital Presence websites from ₹24,000 one time. Confirmed after a short call."
+  jsonld={[catalog]}
+>
+  <section class="page-head">
+    <div class="wrap">
+      <h1>Pick what your business needs right now</h1>
+      <p class="lede">Prices are starting points. After a short call we confirm the exact price for your business.</p>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <h2 class="sr-only">Packages</h2>
+      <Packages />
+      <p class="fine"><strong>What changes the price:</strong> number of videos, how many shoot days, travel to your town, and whether you want ads managed. Extra videos, added revisions and on-location shoots cost extra. Ad budgets for Meta and Google ads are paid by you directly to Meta or Google and are not part of our fee.</p>
+      <div class="offer">
+        <p><strong>Launch offer:</strong> Our first few clients get 50% off the first month. In return we ask for an honest testimonial and your permission to show the work in our portfolio.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="terms">
+    <div class="wrap"><div class="prose">
+      <h2>Payment and ownership</h2>
+      <ul>
+        <li>Monthly packages are paid in advance.</li>
+        <li>Websites are 50% upfront and 50% on delivery.</li>
+        <li>After full payment, the finished videos and website are yours to use for your business. We keep the raw footage and project files, and we may show the work in our portfolio unless you tell us in writing that you'd rather we didn't.</li>
+        <li>We can't promise followers or sales. Every month we share the numbers instead.</li>
+      </ul>
+      <p class="more"><a href="/terms/">Read the full terms</a></p>
+    </div></div>
+  </section>
+
+  <section id="faq">
+    <div class="wrap">
+      <div class="faq-layout">
+        <div class="faq-side">
+          <h2>Pricing questions</h2>
+          <p class="lede">For anything else, message us on WhatsApp.</p>
+        </div>
+        <Faq ids={['cost', 'payment', 'ads', 'ownership', 'results']} />
+      </div>
+    </div>
+  </section>
+
+  <Cta />
+</Base>

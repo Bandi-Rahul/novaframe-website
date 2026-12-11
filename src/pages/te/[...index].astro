@@ -1,0 +1,26 @@
+---
+// Template only: the Telugu home page is built in dev builds so it can be reviewed, and never in production
+// until a native Telugu speaker has reviewed the copy. Not linked, noindex, left out of the sitemap.
+import Base from '../../layouts/Base.astro';
+import Faq from '../../components/Faq.astro';
+import Cta from '../../components/Cta.astro';
+
+export function getStaticPaths() {
+  return import.meta.env.PROD ? [] : [{ params: { index: undefined } }];
+}
+---
+<Base lang="te" noindex title="Novaframe | తెలుగు" description="Novaframe: Reels and websites for local businesses in Andhra Pradesh and Telangana.">
+  <section class="hero">
+    <div class="wrap">
+      <div>
+        <p class="te hero-te" lang="te">మీ బిజినెస్ చాలా బాగుంది. ఇప్పుడు అందరికీ తెలిసేలా చేద్దాం.</p>
+        <h1>Novaframe</h1>
+        <div class="cta-row"><a class="btn btn-primary" href="/contact/">Get a free sample Reel</a></div>
+      </div>
+    </div>
+  </section>
+  <section>
+    <div class="wrap"><Faq ids={['areas', 'languages']} /></div>
+  </section>
+  <Cta />
+</Base>

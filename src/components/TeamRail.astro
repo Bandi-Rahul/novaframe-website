@@ -1,0 +1,117 @@
+---
+import { getCollection } from 'astro:content';
+import Portrait from './Portrait.astro';
+
+const team = (await getCollection('team')).sort((a, b) => a.data.order - b.data.order);
+const fullName = (d) => (d.surname ? `${d.name} ${d.surname}` : d.name);
+---
+<div class="rail-head">
+  <div>
+    <h2>Meet the team</h2>
+  </div>
+  <div class="rail-btns">
+    <button class="rail-btn" type="button" aria-label="Previous person" id="rail-prev" aria-controls="rail">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>
+    </button>
+    <button class="pause-btn" type="button" id="pause" aria-pressed="false" aria-controls="track">Pause</button>
+    <button class="rail-btn" type="button" aria-label="Next person" id="rail-next" aria-controls="rail">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg>
+    </button>
+  </div>
+</div>
+<section class="rail" id="rail" aria-label="Team members. They scroll automatically; hover or use the Pause button to stop.">
+  <div class="track" id="track">
+    {team.map((m) => (
+      <div class="person">
+        <Portrait member={m} />
+        <h3>{fullName(m.data)}</h3>
+        <div class="role">{m.data.role}</div>
+        <p>{m.data.bio}</p>
+        {m.data.experience && <p class="exp">{m.data.experience}</p>}
+      </div>
+    ))}
+  </div>
+</section>
+
+<script>
+  const rail = document.getElementById('rail');
+  const track = document.getElementById('track');
+  const pause = document.getElementById('pause');
+  const reduceMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  // The seamless loop needs a second copy of each card. It is built here, not in the HTML,
+  // so crawlers and screen readers meet each person once.
+  if (!reduceMotion) {
+    const originals = Array.from(track.querySelectorAll('.person'));
+    originals.forEach((card) => {
+      const clone = card.cloneNode(true);
+      clone.classList.add('dup');
+      clone.setAttribute('aria-hidden', 'true');
+      clone.querySelectorAll('img').forEach((img) => { img.alt = ''; });
+      clone.querySelectorAll('a,button').forEach((el) => el.setAttribute('tabindex', '-1'));
+      track.appendChild(clone);
+    });
+  }
+
+  let paused = false, hold = false, pos = 0, last = 0, resumeAt = 0;
+  let visible = false, running = false;
+  const half = () => {
+    const d = track.querySelector('.dup');
+    return d ? d.offsetLeft - track.firstElementChild.offsetLeft : 0;
+  };
+  const stepPx = () => {
+    const c = track.querySelector('.person');
+    const gap = parseFloat(getComputedStyle(track).columnGap) || 28;
+    return c ? c.getBoundingClientRect().width + gap : 300;
+  };
+  function go(dir) {
+    const h = half();
+    if (!reduceMotion && h) {
+      if (dir < 0 && rail.scrollLeft < stepPx()) rail.scrollLeft += h;
+      if (dir > 0 && rail.scrollLeft + stepPx() + rail.clientWidth > rail.scrollWidth) rail.scrollLeft -= h;
+    }
+    rail.scrollBy({ left: dir * stepPx(), behavior: reduceMotion ? 'auto' : 'smooth' });
+    resumeAt = performance.now() + 1500;
+  }
+  document.getElementById('rail-prev').addEventListener('click', () => go(-1));
+  document.getElementById('rail-next').addEventListener('click', () => go(1));
+  pause.addEventListener('click', () => {
+    paused = !paused;
+    pause.setAttribute('aria-pressed', paused ? 'true' : 'false');
+    pause.textContent = paused ? 'Play' : 'Pause';
+  });
+  rail.addEventListener('pointerenter', (e) => { if (e.pointerType === 'mouse') hold = true; });
+  rail.addEventListener('pointerleave', (e) => { if (e.pointerType === 'mouse') hold = false; });
+  rail.addEventListener('focusin', () => { hold = true; });
+  rail.addEventListener('focusout', () => { hold = false; });
+  rail.addEventListener('touchstart', () => { hold = true; }, { passive: true });
+  const touchDone = () => { hold = false; resumeAt = performance.now() + 3000; };
+  rail.addEventListener('touchend', touchDone, { passive: true });
+  rail.addEventListener('touchcancel', touchDone, { passive: true });
+
+  function tick(t) {
+    if (!visible || document.hidden) { running = false; return; }
+    const dt = Math.min(t - last, 64) / 1000;
+    last = t;
+    const h = half();
+    if (!reduceMotion && !paused && !hold && t > resumeAt && h) {
+      if (Math.abs(rail.scrollLeft - pos) > 2) pos = rail.scrollLeft;
+      pos += dt * 40;
+      if (pos >= h) pos -= h;
+      rail.scrollLeft = pos;
+    }
+    requestAnimationFrame(tick);
+  }
+  // The loop only runs while the rail is on screen and the tab is visible.
+  function start() {
+    if (running || !visible || document.hidden || reduceMotion) return;
+    running = true;
+    last = performance.now();
+    requestAnimationFrame(tick);
+  }
+  new IntersectionObserver((entries) => {
+    visible = entries[0].isIntersecting;
+    start();
+  }).observe(rail);
+  document.addEventListener('visibilitychange', start);
+</script>

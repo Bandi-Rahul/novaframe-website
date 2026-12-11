@@ -1,0 +1,38 @@
+---
+// Template only: this page is generated only when the `work` collection has 3 or more real entries.
+import Base from '../../layouts/Base.astro';
+import Cta from '../../components/Cta.astro';
+import { getCollection } from 'astro:content';
+import { Picture } from 'astro:assets';
+import { readdirSync } from 'node:fs';
+
+export async function getStaticPaths() {
+  // Check the folder first so an empty collection doesn't print a warning in every build.
+  const files = readdirSync('./src/content/work').filter((f) => f.endsWith('.md'));
+  if (files.length < 3) return [];
+  const items = await getCollection('work');
+  return items.length >= 3 ? [{ params: { index: undefined }, props: { items } }] : [];
+}
+const { items } = Astro.props;
+---
+<Base title="Our work | Novaframe" description="Reels and websites made by Novaframe, each labelled with who it was made for.">
+  <section class="page-head">
+    <div class="wrap">
+      <h1>Our work</h1>
+    </div>
+  </section>
+  <section>
+    <div class="wrap">
+      <ul class="mini">
+        {items.map((w) => (
+          <li>
+            <div class="mono framed"><div class="crop"><Picture src={w.data.thumbnail} alt={w.data.alt} widths={[480, 640]} formats={['avif', 'webp']} fallbackFormat="jpg" loading="lazy" /></div></div>
+            <h3>{w.data.title}</h3>
+            <div class="role">{w.data.label}</div>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+  <Cta />
+</Base>

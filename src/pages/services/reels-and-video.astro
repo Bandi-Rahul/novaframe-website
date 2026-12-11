@@ -1,0 +1,86 @@
+---
+import Base from '../../layouts/Base.astro';
+import Packages from '../../components/Packages.astro';
+import Process from '../../components/Process.astro';
+import Faq from '../../components/Faq.astro';
+import Cta from '../../components/Cta.astro';
+---
+<Base
+  title="Reels and video for local businesses | Novaframe"
+  description="Novaframe scripts, shoots, edits and posts Reels and short videos for local businesses in Andhra Pradesh and Telangana. One shoot day covers the month."
+  jsonld={[{
+    '@context': 'https://schema.org',
+    '@type': 'Service',
+    name: 'Reels and short video production',
+    serviceType: 'Video production and social media content',
+    provider: { '@type': 'Organization', name: 'Novaframe', url: 'https://getnovaframe.in/' },
+    areaServed: [{ '@type': 'State', name: 'Andhra Pradesh' }, { '@type': 'State', name: 'Telangana' }],
+  }]}
+>
+  <section class="page-head">
+    <div class="wrap">
+      <h1>Reels and short videos for local businesses</h1>
+      <p class="lede">Reels, short videos and promotional films that we script, shoot and edit, plus the posts and captions that go with them. We film in batches, so we are at your business once a month, not every week.</p>
+      <div class="cta-row">
+        <a class="btn btn-primary" href="/contact/?need=reels">Get a free sample Reel</a>
+      </div>
+    </div>
+  </section>
+
+  <section id="included">
+    <div class="wrap">
+      <div class="sec-head">
+        <h2>What's included</h2>
+        <p class="lede">Two monthly packages. Prices are starting points; after a short call we confirm the exact price for your business.</p>
+      </div>
+      <Packages only={['starter', 'growth']} />
+      <p class="fine">Extra videos, added revisions and on-location shoots cost extra. <a href="/pricing/">See pricing and payment terms</a>.</p>
+    </div>
+  </section>
+
+  <section id="process">
+    <div class="wrap">
+      <div class="sec-head">
+        <h2>One shoot day covers the whole month</h2>
+        <p class="lede">We film in batches, so we are at your business once a month, not every week.</p>
+      </div>
+      <Process />
+    </div>
+  </section>
+
+  <section id="languages">
+    <div class="wrap">
+      <div class="faq-layout">
+        <div class="faq-side">
+          <h2>Languages</h2>
+          <p class="lede">Telugu, English and Tinglish. You choose the language for each video, and captions match it.</p>
+        </div>
+        <Faq ids={['languages']} />
+      </div>
+    </div>
+  </section>
+
+  <section id="sample">
+    <div class="wrap">
+      <div class="sec-head">
+        <h2>Start with a free sample Reel</h2>
+        <p class="lede">One short vertical video made for your business, so you can judge our work on your own business before deciding anything. There is no obligation, and you approve every script before we film.</p>
+      </div>
+      <p class="more"><a href="/about/#first-reel">See how we think about a Reel</a></p>
+    </div>
+  </section>
+
+  <section id="faq">
+    <div class="wrap">
+      <div class="faq-layout">
+        <div class="faq-side">
+          <h2>Questions about Reels</h2>
+          <p class="lede">For anything else, message us on WhatsApp.</p>
+        </div>
+        <Faq ids={['sample', 'visits', 'needs', 'areas', 'results']} />
+      </div>
+    </div>
+  </section>
+
+  <Cta />
+</Base>

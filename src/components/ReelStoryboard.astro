@@ -1,0 +1,22 @@
+---
+import { CONFIG } from '../config';
+---
+<section class="band-dark" id="first-reel">
+  <div class="wrap">
+    <h2>How we think about a Reel</h2>
+    <p class="lede">Thirty seconds, six beats, built around one idea: every business starts as a blank frame. This is the script for our own intro Reel, so you can see how we think before we film yours.</p>
+    {CONFIG.introReel && <video src={CONFIG.introReel} poster={CONFIG.introReelPoster || undefined} controls preload="none" playsinline></video>}
+    <div class="timeline" aria-hidden="true">
+      <span class="f3"></span><span class="f5"></span><span class="f2"></span><span class="f10"></span><span class="f5"></span><span class="f5"></span>
+    </div>
+    <p class="tl-note">Each bar's length shows how much of the 30 seconds that beat takes.</p>
+    <div class="beats">
+      <div class="beat"><span class="t">0:00 to 0:03</span><span class="v">A thin white frame draws itself on black</span><p class="l">"Your business is great."</p></div>
+      <div class="beat"><span class="t">0:03 to 0:08</span><span class="v">A soft spark sound; the frame glows</span><p class="l">"But if people can't find it online, they walk past it."</p></div>
+      <div class="beat"><span class="t">0:08 to 0:10</span><span class="v">Beat drop: the frame flashes gold</span><p class="l">"We're Novaframe, a local team."</p></div>
+      <div class="beat"><span class="t">0:10 to 0:20</span><span class="v">Reels, website, posting and monthly numbers appear around a phone and a laptop</span><p class="l">"We shoot, edit and post Reels that help people find you. Videos, a website, posting: all from one team."</p></div>
+      <div class="beat"><span class="t">0:20 to 0:25</span><span class="v">The frame fills with real shots of a local business, then zooms out to many frames</span><p class="l">"Want a free sample Reel?"</p></div>
+      <div class="beat"><span class="t">0:25 to 0:30</span><span class="v">Logo reveal: Novaframe. Frame your growth.</span><p class="l">"Novaframe. Frame your growth. Link in bio."</p></div>
+    </div>
+  </div>
+</section>

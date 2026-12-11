@@ -1,0 +1,72 @@
+---
+import Base from '../../layouts/Base.astro';
+import Faq from '../../components/Faq.astro';
+import Cta from '../../components/Cta.astro';
+import { CONFIG } from '../../config';
+
+const timeline = CONFIG.terms.websiteTimeline;
+const included = [
+  'A 4 to 5 page website that works well on phones',
+  'WhatsApp button and Google Maps built in',
+  'Basic SEO and Google Business Profile setup',
+];
+---
+<Base
+  title="Websites for local businesses | Novaframe"
+  description="A 4 to 5 page mobile-friendly website with WhatsApp, Google Maps and basic SEO, from ₹24,000 one time. For local businesses in Andhra Pradesh and Telangana."
+  jsonld={[{
+    '@context': 'https://schema.org',
+    '@type': 'Service',
+    name: 'Digital Presence: website design and setup',
+    serviceType: 'Website design and development',
+    provider: { '@type': 'Organization', name: 'Novaframe', url: 'https://getnovaframe.in/' },
+    areaServed: [{ '@type': 'State', name: 'Andhra Pradesh' }, { '@type': 'State', name: 'Telangana' }],
+    offers: { '@type': 'Offer', priceCurrency: 'INR', priceSpecification: { '@type': 'PriceSpecification', priceCurrency: 'INR', minPrice: 24000 } },
+  }]}
+>
+  <section class="page-head">
+    <div class="wrap">
+      <h1>Websites for local businesses</h1>
+      <p class="lede">Mobile-friendly websites, set up so people searching nearby can find you on Google Search and Maps.</p>
+      <div class="cta-row">
+        <a class="btn btn-primary" href="/contact/?need=website">Ask about a website</a>
+      </div>
+    </div>
+  </section>
+
+  <section id="included">
+    <div class="wrap">
+      <div class="sec-head">
+        <h2>Digital Presence</h2>
+        <p class="lede">From ₹24,000, one time. After a short call we confirm the exact price for your business.</p>
+      </div>
+      <ul class="tags">
+        {included.map((i) => <li>{i}</li>)}
+      </ul>
+    </div>
+  </section>
+
+  <section id="hosting">
+    <div class="wrap">
+      <div class="sec-head">
+        <h2>Hosting and care</h2>
+        <p class="lede">Optional hosting and care from ₹1,000 a month. Payment for websites is 50% upfront and 50% on delivery.</p>
+      </div>
+      {timeline && <p class="fine"><strong>Timeline:</strong> {timeline}</p>}
+    </div>
+  </section>
+
+  <section id="faq">
+    <div class="wrap">
+      <div class="faq-layout">
+        <div class="faq-side">
+          <h2>Questions about websites</h2>
+          <p class="lede">For anything else, message us on WhatsApp.</p>
+        </div>
+        <Faq ids={['cost', 'payment', 'ownership', 'needs']} />
+      </div>
+    </div>
+  </section>
+
+  <Cta label="Ask about a website" href="/contact/?need=website" />
+</Base>
