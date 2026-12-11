@@ -1,0 +1,50 @@
+---
+import Base from '../layouts/Base.astro';
+import { CONFIG, val } from '../config';
+
+const T = CONFIG.terms;
+const rows = [
+  ['Revisions included', val(T.revisions, 'REVISIONS')],
+  ['Turnaround', val(T.turnaround, 'TURNAROUND_DAYS')],
+  ['GST', val(T.gst, 'GST_NOTE')],
+  ['Minimum term', val(T.minimumTerm, 'MINIMUM_TERM')],
+  ['Cancellation', val(T.cancellation, 'CANCELLATION')],
+].filter(([, v]) => v);
+---
+<Base
+  title="Terms | Novaframe"
+  description="The terms Novaframe works to: payment, ad budgets, who owns the finished work, what costs extra, and why we don't promise followers or sales."
+>
+  {import.meta.env.DEV && <div class="draft"><div class="wrap">Draft: needs owner/legal review.</div></div>}
+  <section class="page-head">
+    <div class="wrap">
+      <h1>Terms</h1>
+      <p class="lede">The plain-language terms we work to. Prices are starting points, and we confirm the exact price after a short call.</p>
+    </div>
+  </section>
+  <section>
+    <div class="wrap"><div class="prose">
+      <h2>Payment</h2>
+      <p>Monthly packages are paid in advance. Websites are 50% upfront and 50% on delivery.</p>
+
+      <h2>Ad budgets</h2>
+      <p>Ad budgets for Meta and Google ads are paid by you directly to Meta or Google and are not part of our fee. Our fee covers setting up and managing the ads in the Growth package.</p>
+
+      <h2>What costs extra</h2>
+      <p>Extra videos, added revisions and on-location shoots cost extra. We confirm any travel cost on the first call, before you agree to anything.</p>
+
+      <h2>Ownership</h2>
+      <p>After full payment, the finished videos and website are yours to use for your business. We keep the raw footage and project files, and we may show the work in our portfolio unless you tell us in writing that you'd rather we didn't.</p>
+
+      <h2>Results</h2>
+      <p>We can't promise followers or sales. Every month we share views, reach, followers and enquiries, and tell you what we'd do next.</p>
+
+      {rows.length > 0 && <>
+        <h2>Other terms</h2>
+        <ul>{rows.map(([k, v]) => <li><strong>{k}:</strong> {v}</li>)}</ul>
+      </>}
+
+      <p class="fine">See also our <a href="/privacy/">privacy notice</a>.</p>
+    </div></div>
+  </section>
+</Base>

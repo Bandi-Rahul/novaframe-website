@@ -1,0 +1,54 @@
+---
+import Base from '../layouts/Base.astro';
+import { CONFIG, val } from '../config';
+
+const L = CONFIG.legal;
+const provider = val(L.formProvider, 'FORM_PROVIDER');
+const retention = val(L.retentionPeriod, 'RETENTION_PERIOD');
+const gName = val(L.grievanceName, 'GRIEVANCE_NAME');
+const gEmail = val(L.grievanceEmail, 'GRIEVANCE_EMAIL');
+const entity = val(L.entityName, 'LEGAL_ENTITY');
+const cookieless = !!CONFIG.analytics.provider;
+---
+<Base
+  title="Privacy notice | Novaframe"
+  description="What personal information the Novaframe contact form collects, why, where it goes and how to ask us to correct or delete it."
+>
+  {import.meta.env.DEV && <div class="draft"><div class="wrap">Draft: needs owner/legal review.</div></div>}
+  <section class="page-head">
+    <div class="wrap">
+      <h1>Privacy notice</h1>
+      {L.lastUpdated && <p class="lede">Last updated: {L.lastUpdated}</p>}
+    </div>
+  </section>
+  <section>
+    <div class="wrap"><div class="prose">
+      <p>This notice explains how Novaframe{entity && <> ({entity})</>} handles personal information collected through getnovaframe.in, in line with India's Digital Personal Data Protection Act, 2023.</p>
+
+      <h2>What we collect</h2>
+      <p>If you use the contact form, we handle the details you type in: your name, business name, town, phone or WhatsApp number, what you need, your preferred language and any notes.</p>
+      {cookieless && <p>We measure visits with an analytics service that does not use cookies.</p>}
+
+      <h2>Why we collect it</h2>
+      <p>To reply to your enquiry and prepare your free sample Reel. We do not use your details for anything else.</p>
+
+      <h2>Where it goes</h2>
+      {CONFIG.formEndpoint
+        ? <p>When you send the form, your details are passed to our form service{provider && <>, {provider}</>}, and reach us from there. If you open WhatsApp from the site, your message is sent through WhatsApp, which is run by Meta.</p>
+        : <p>The form on this site does not send your details anywhere. It prepares a message that you can copy, or send to us through WhatsApp, which is run by Meta. Anything you send us on WhatsApp is handled under WhatsApp's own terms and privacy policy.</p>}
+
+      {retention && <>
+        <h2>How long we keep it</h2>
+        <p>{retention}</p>
+      </>}
+
+      <h2>Your rights</h2>
+      <p>You can ask us to show you the information we hold about you, correct it, delete it, or withdraw your consent to us using it. Message us on WhatsApp{CONFIG.email && <> or write to <a href={`mailto:${CONFIG.email}`}>{CONFIG.email}</a></>} and we will act on your request.</p>
+
+      {(gName || gEmail) && <>
+        <h2>Grievance contact</h2>
+        <p>{gName}{gName && gEmail && ', '}{gEmail && <a href={`mailto:${gEmail}`}>{gEmail}</a>}</p>
+      </>}
+    </div></div>
+  </section>
+</Base>

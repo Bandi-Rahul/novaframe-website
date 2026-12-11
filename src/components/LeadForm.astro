@@ -1,0 +1,162 @@
+---
+import { CONFIG, val } from '../config';
+
+const endpoint = CONFIG.formEndpoint;
+const response = val(CONFIG.responseTime, 'RESPONSE_TIME');
+---
+<form id="lead" novalidate data-endpoint={endpoint} data-wa={CONFIG.whatsapp.replace(/\D/g, '')} data-response={response}>
+  <label for="f-name">Your name
+    <input id="f-name" name="name" type="text" autocomplete="name" required aria-describedby="e-name">
+    <span class="err" id="e-name" hidden>Enter your name so we know who to reply to.</span>
+  </label>
+  <label for="f-biz">Business name
+    <input id="f-biz" name="biz" type="text" autocomplete="organization" required aria-describedby="e-biz">
+    <span class="err" id="e-biz" hidden>Enter your business name so we can plan your sample.</span>
+  </label>
+  <label for="f-town">Town or city (Andhra Pradesh or Telangana)
+    <input id="f-town" name="town" type="text" autocomplete="address-level2">
+  </label>
+  <label for="f-phone">{endpoint ? 'WhatsApp or phone number' : 'WhatsApp or phone number (optional)'}
+    <input id="f-phone" name="phone" type="tel" autocomplete="tel" inputmode="tel" required={!!endpoint} aria-describedby="e-phone">
+    <span class="err" id="e-phone" hidden>Enter a phone number we can reach you on, with at least 10 digits.</span>
+  </label>
+  <label for="f-need">What do you need?
+    <select id="f-need" name="need">
+      <option>Reels and short videos</option>
+      <option>A website</option>
+      <option>Both videos and a website</option>
+      <option>Not sure yet</option>
+    </select>
+  </label>
+  <label for="f-lang">Preferred language for the videos
+    <select id="f-lang" name="lang">
+      <option value="">No preference</option>
+      <option>Telugu</option>
+      <option>English</option>
+      <option>Tinglish</option>
+    </select>
+  </label>
+  <label for="f-notes">Anything we should know?
+    <textarea id="f-notes" name="notes" placeholder="What you sell, who your customers are, what you've tried so far"></textarea>
+  </label>
+  <input type="hidden" name="package" id="f-package" value="">
+  <div class="hp" aria-hidden="true">
+    <label>Leave this empty<input type="text" name="_gotcha" id="f-hp" tabindex="-1" autocomplete="off"></label>
+  </div>
+  <button class="btn btn-primary" type="submit" id="submit">{endpoint ? 'Send' : 'Prepare my message'}</button>
+  <p class="fine flush">Free sample, no obligation. You approve every script before we film.</p>
+  <p class="fine flush">By sending this you agree to our <a href="/privacy/">privacy notice</a>.</p>
+  <p class="status" id="status" role="status"></p>
+  <div class="out" id="out" hidden>
+    <label for="f-msg">Your message
+      <textarea id="f-msg" readonly></textarea>
+    </label>
+    <div class="actions">
+      <button class="btn btn-ghost btn-sm" type="button" id="copy">Copy message</button>
+      <a class="btn btn-primary btn-sm" id="wa" href="#" target="_blank" rel="noopener" hidden>Open WhatsApp</a>
+    </div>
+  </div>
+</form>
+
+<script>
+  const form = document.getElementById('lead');
+  const out = document.getElementById('out');
+  const msg = document.getElementById('f-msg');
+  const wa = document.getElementById('wa');
+  const status = document.getElementById('status');
+  const submit = document.getElementById('submit');
+  const endpoint = form.dataset.endpoint;
+  const waNumber = form.dataset.wa;
+
+  // ?need= pre-selects the option; ?package=growth adds the package to the message.
+  const params = new URLSearchParams(location.search);
+  const needs = { reels: 0, website: 1, both: 2, unsure: 3 };
+  const need = params.get('need');
+  if (need && need in needs) document.getElementById('f-need').selectedIndex = needs[need];
+  const pkg = params.get('package');
+  if (pkg === 'growth') document.getElementById('f-package').value = 'Growth package';
+
+  function compose() {
+    const d = new FormData(form);
+    const town = (d.get('town') || '').trim();
+    let text = "Hi Novaframe, I'm " + (d.get('name') || '').trim() + ' from ' + (d.get('biz') || '').trim() +
+      (town ? ' in ' + town : '') + ". I'm looking for: " + d.get('need') + '.';
+    if (d.get('package')) text += ' Package: ' + d.get('package') + '.';
+    if (d.get('lang')) text += " I'd like it in " + d.get('lang') + '.';
+    const notes = (d.get('notes') || '').trim();
+    if (notes) text += ' ' + notes;
+    const phone = (d.get('phone') || '').trim();
+    if (phone) text += ' You can reach me on ' + phone + '.';
+    return text;
+  }
+
+  function showMessage() {
+    msg.value = compose();
+    out.hidden = false;
+    if (waNumber) {
+      wa.href = 'https://wa.me/' + waNumber + '?text=' + encodeURIComponent(msg.value);
+      wa.hidden = false;
+    }
+  }
+
+  function check(id, errId, valid) {
+    const el = document.getElementById(id);
+    const ok = valid(el.value.trim());
+    document.getElementById(errId).hidden = ok;
+    el.setAttribute('aria-invalid', ok ? 'false' : 'true');
+    return ok;
+  }
+
+  async function send() {
+    status.classList.remove('bad');
+    submit.disabled = true;
+    status.textContent = 'Sending…';
+    try {
+      const res = await fetch(endpoint, { method: 'POST', body: new FormData(form), headers: { Accept: 'application/json' } });
+      if (!res.ok) throw new Error('bad status');
+      const name = (new FormData(form).get('name') || '').trim();
+      const within = form.dataset.response ? ' within ' + form.dataset.response : '';
+      status.textContent = 'Thanks ' + name + ". We'll message you on WhatsApp" + within + '.';
+      showMessage();
+      document.dispatchEvent(new CustomEvent('nf:lead'));
+      if (window.nfTrack) window.nfTrack('form-success');
+    } catch (err) {
+      status.classList.add('bad');
+      status.textContent = "That didn't go through. Please send your message on WhatsApp instead.";
+      showMessage();
+    } finally {
+      submit.disabled = false;
+    }
+  }
+
+  form.addEventListener('submit', (e) => {
+    e.preventDefault();
+    const okName = check('f-name', 'e-name', (v) => v !== '');
+    const okBiz = check('f-biz', 'e-biz', (v) => v !== '');
+    const okPhone = !endpoint || check('f-phone', 'e-phone', (v) => v.replace(/\D/g, '').length >= 10);
+    if (!okName || !okBiz || !okPhone) {
+      document.getElementById(!okName ? 'f-name' : !okBiz ? 'f-biz' : 'f-phone').focus();
+      status.textContent = '';
+      out.hidden = true;
+      return;
+    }
+    if (!endpoint) {
+      status.textContent = '';
+      showMessage();
+      return;
+    }
+    // A filled honeypot means a bot; pretend success without sending.
+    if (document.getElementById('f-hp').value) {
+      status.textContent = 'Thanks. We will be in touch.';
+      return;
+    }
+    send();
+  });
+
+  document.getElementById('copy').addEventListener('click', () => {
+    const fallback = () => { msg.focus(); msg.select(); status.textContent = 'Select the text and copy it.'; };
+    try {
+      navigator.clipboard.writeText(msg.value).then(() => { status.textContent = 'Copied. Paste it into a message to us.'; }, fallback);
+    } catch (err) { fallback(); }
+  });
+</script>

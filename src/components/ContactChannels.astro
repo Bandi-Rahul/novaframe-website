@@ -1,0 +1,13 @@
+---
+import { CONFIG, waUrl, waText, val } from '../config';
+
+const insta = CONFIG.instagram.replace(/^@/, '');
+const city = val(CONFIG.city, 'CITY');
+---
+<ul class="channels" id="channels">
+  {waText && <li><span>WhatsApp</span><a href={waUrl()} target="_blank" rel="noopener">{waText}</a></li>}
+  {insta && <li><span>Instagram</span><a href={`https://instagram.com/${insta}`} target="_blank" rel="noopener">@{insta}</a></li>}
+  {CONFIG.email && <li><span>Email</span><a href={`mailto:${CONFIG.email}`}>{CONFIG.email}</a></li>}
+  {city && <li><span>Based in</span><span>{city}</span></li>}
+  <li><span>We work in</span><span>Andhra Pradesh and Telangana</span></li>
+</ul>

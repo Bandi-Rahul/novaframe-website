@@ -1,0 +1,36 @@
+---
+import Base from '../layouts/Base.astro';
+import ContactChannels from '../components/ContactChannels.astro';
+import LeadForm from '../components/LeadForm.astro';
+import { CONFIG, val } from '../config';
+
+const response = val(CONFIG.responseTime, 'RESPONSE_TIME');
+---
+<Base
+  title="Contact Novaframe | Get a free sample Reel"
+  description="Tell us about your business and we'll plan a free sample Reel for you. Message Novaframe on WhatsApp or use the form. Andhra Pradesh and Telangana."
+>
+  <section class="page-head">
+    <div class="wrap">
+      <h1>Tell us about your business</h1>
+    </div>
+  </section>
+  <section id="contact">
+    <div class="wrap contact">
+      <div>
+        <p class="lede flush">Share a few details and we'll plan a sample Reel for you. {CONFIG.formEndpoint ? 'Send the form and we will message you on WhatsApp.' : 'Prepare your message here, then send it to us on WhatsApp.'}</p>
+        <ContactChannels />
+        <div class="next">
+          <h2>What happens next</h2>
+          <ol>
+            <li>You tell us about your business and which town you are in.</li>
+            <li>{response ? `We reply on WhatsApp within ${response}.` : 'We reply on WhatsApp.'} After a short call we confirm the exact price for your business.</li>
+            <li>We make one sample Reel for you first, and you approve every script before we film. No obligation.</li>
+          </ol>
+          <p class="fine">We work with businesses across Andhra Pradesh and Telangana. For shoots outside our nearest area, we confirm any travel cost on the first call, before you agree to anything.</p>
+        </div>
+      </div>
+      <LeadForm />
+    </div>
+  </section>
+</Base>
