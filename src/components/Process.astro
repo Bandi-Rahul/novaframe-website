@@ -1,0 +1,25 @@
+---
+const { variant = 'full' } = Astro.props;
+const steps = [
+  { wk: 'Before the month', h: 'Plan together', p: 'We write a content calendar and scripts. You approve them before we film anything.' },
+  { wk: 'Week 1', h: 'Shoot day', p: 'Hemanth films and Dhathri presents. One visit gives us 8 to 12 videos.' },
+  { wk: 'Week 2', h: 'Edit', p: 'Hemanth cuts the footage, adds captions and sends you drafts. We ask for your feedback on each draft.' },
+  { wk: 'Week 3', h: 'Revise and post', p: 'We make your changes, then scheduling and posting begin.' },
+  { wk: 'Week 4', h: 'Report', p: 'We watch performance, reply to comments and share what worked, plus ideas for next month.' },
+];
+const short = [
+  { wk: 'Week 1', h: 'Shoot day', p: 'One visit gives us 8 to 12 videos.' },
+  { wk: 'Weeks 2 and 3', h: 'Edit, revise and post', p: 'Hemanth cuts the footage and sends drafts. We make your changes, then posting begins.' },
+  { wk: 'Week 4', h: 'Report', p: 'We share what worked and ideas for next month.' },
+];
+const list = variant === 'short' ? short : steps;
+---
+<ol class={`steps${variant === 'short' ? ' three' : ''}`}>
+  {list.map((s) => (
+    <li>
+      <span class="wk">{s.wk}</span>
+      <h3>{s.h}</h3>
+      <p>{s.p}</p>
+    </li>
+  ))}
+</ol>

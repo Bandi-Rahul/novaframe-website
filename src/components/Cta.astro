@@ -1,0 +1,13 @@
+---
+// Closing call to action for every page. The id keeps old #contact links landing on a sensible spot on the home page.
+const { id, heading = 'Tell us about your business', text = "Share a few details and we'll plan a sample Reel for you. Free sample, no obligation.", label = 'Get a free sample Reel', href = '/contact/' } = Astro.props;
+---
+<section class="cta-band" id={id}>
+  <div class="wrap">
+    <div>
+      <h2>{heading}</h2>
+      <p class="lede">{text}</p>
+    </div>
+    <a class="btn btn-primary" href={href}>{label}</a>
+  </div>
+</section>

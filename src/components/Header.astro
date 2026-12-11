@@ -1,0 +1,22 @@
+---
+import Logo from './Logo.astro';
+const path = Astro.url.pathname;
+const items = [
+  { href: '/services/', label: 'Services' },
+  { href: '/pricing/', label: 'Pricing' },
+  { href: '/about/', label: 'About' },
+  { href: '/contact/', label: 'Contact' },
+];
+const current = (href: string) => path === href || path.startsWith(href);
+---
+<header class="site">
+  <div class="wrap">
+    <a class="logo" href="/" aria-label="Novaframe home"><Logo />Novaframe</a>
+    <nav aria-label="Main">
+      <ul>
+        {items.map((i) => <li><a href={i.href} aria-current={current(i.href) ? 'page' : undefined}>{i.label}</a></li>)}
+      </ul>
+    </nav>
+    <a class="btn btn-primary btn-sm" href="/contact/">Free sample Reel</a>
+  </div>
+</header>

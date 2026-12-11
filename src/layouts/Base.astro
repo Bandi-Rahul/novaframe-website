@@ -1,0 +1,46 @@
+---
+import '@fontsource/anek-telugu/600.css';
+import '@fontsource/anek-telugu/700.css';
+import '@fontsource/hind-guntur/400.css';
+import '@fontsource/hind-guntur/600.css';
+import '../styles/global.css';
+import displayFont from '@fontsource/anek-telugu/files/anek-telugu-latin-700-normal.woff2?url';
+import bodyFont from '@fontsource/hind-guntur/files/hind-guntur-latin-400-normal.woff2?url';
+import Seo from '../components/Seo.astro';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import Analytics from '../components/Analytics.astro';
+import { CONFIG, waUrl, waSample } from '../config';
+
+const { title, description, image, noindex, lang = 'en', jsonld, sticky = true } = Astro.props;
+const showSticky = sticky && !!CONFIG.whatsapp;
+---
+<!doctype html>
+<html lang={lang}>
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <Seo title={title} description={description} path={Astro.url.pathname} image={image} noindex={noindex} lang={lang} jsonld={jsonld} />
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+  <link rel="icon" href="/favicon.ico" sizes="32x32">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  <meta name="theme-color" content="#F6F1E8">
+  <meta name="color-scheme" content="light">
+  <link rel="preload" as="font" type="font/woff2" href={displayFont} crossorigin>
+  <link rel="preload" as="font" type="font/woff2" href={bodyFont} crossorigin>
+</head>
+<body class={showSticky ? 'has-sticky' : undefined}>
+  <a class="skip" href="#main">Skip to content</a>
+  <Header />
+  <main id="main">
+    <slot />
+  </main>
+  <Footer />
+  {showSticky && (
+    <div class="sticky-cta">
+      <a class="btn btn-primary" href={waUrl(waSample)} target="_blank" rel="noopener">Chat with us on WhatsApp</a>
+    </div>
+  )}
+  <Analytics />
+</body>
+</html>

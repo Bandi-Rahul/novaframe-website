@@ -1,0 +1,12 @@
+{
+  "order": 3,
+  "name": "Rahul",
+  "initial": "R",
+  "role": "Websites and tech",
+  "bio": "Builds your website and sets up your domain, email, analytics and ad accounts.",
+  "photo": "../../assets/team/rahul.jpg",
+  "alt": "Rahul, websites and tech",
+  "zoom": 2.4,
+  "ox": 76,
+  "oy": 16
+}

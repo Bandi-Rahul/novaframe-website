@@ -1,0 +1,34 @@
+---
+import Logo from './Logo.astro';
+import { CONFIG, val, waUrl, waText } from '../config';
+
+const city = val(CONFIG.city, 'CITY');
+const email = val(CONFIG.email, 'EMAIL');
+const insta = CONFIG.instagram.replace(/^@/, '');
+const links = [
+  { href: '/services/', label: 'Services' },
+  { href: '/services/reels-and-video/', label: 'Reels and video' },
+  { href: '/services/websites/', label: 'Websites' },
+  { href: '/pricing/', label: 'Pricing' },
+  { href: '/about/', label: 'About' },
+  { href: '/contact/', label: 'Contact' },
+  { href: '/privacy/', label: 'Privacy' },
+  { href: '/terms/', label: 'Terms' },
+];
+---
+<footer>
+  <div class="wrap">
+    <p class="foot-tag">Frame your growth.</p>
+    <a class="logo" href="/" aria-label="Novaframe home"><Logo />Novaframe</a>
+    <nav aria-label="Footer">
+      <ul>{links.map((l) => <li><a href={l.href}>{l.label}</a></li>)}</ul>
+    </nav>
+    <ul class="foot-contact">
+      {waText && <li>WhatsApp: <a href={waUrl()} target="_blank" rel="noopener">{waText}</a></li>}
+      {insta && <li>Instagram: <a href={`https://instagram.com/${insta}`} target="_blank" rel="noopener">@{insta}</a></li>}
+      {email && <li>Email: {CONFIG.email ? <a href={`mailto:${CONFIG.email}`}>{CONFIG.email}</a> : email}</li>}
+      {city && <li>Based in {city}</li>}
+    </ul>
+    <span>Not just our work. Our responsibility. © {new Date().getFullYear()} Novaframe</span>
+  </div>
+</footer>

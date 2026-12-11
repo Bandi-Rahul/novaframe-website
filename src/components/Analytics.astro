@@ -1,0 +1,22 @@
+---
+import { CONFIG } from '../config';
+const { provider, token } = CONFIG.analytics;
+---
+{provider === 'cloudflare' && token && (
+  <script is:inline defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon={JSON.stringify({ token })}></script>
+)}
+{provider === 'goatcounter' && token && (
+  <script is:inline async data-goatcounter={`https://${token}.goatcounter.com/count`} src="//gc.zgo.at/count.js"></script>
+)}
+{provider && token && (
+  <script is:inline>
+    // Cookieless events: WhatsApp link clicks and form success. GoatCounter records them; Cloudflare Web Analytics has no custom events.
+    window.nfTrack = function (name) {
+      if (window.goatcounter && window.goatcounter.count) window.goatcounter.count({ path: name, title: name, event: true });
+    };
+    document.addEventListener('click', function (e) {
+      var a = e.target.closest && e.target.closest('a[href^="https://wa.me"]');
+      if (a) window.nfTrack('whatsapp-click');
+    });
+  </script>
+)}

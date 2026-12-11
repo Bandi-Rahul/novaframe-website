@@ -1,0 +1,11 @@
+---
+import { Picture } from 'astro:assets';
+
+const { member, sizes = '(max-width: 480px) 70vw, 300px', class: cls = '' } = Astro.props;
+const d = member.data;
+---
+<div class={`mono framed ${cls}`} style={`--zoom:${d.zoom};--ox:${d.ox}%;--oy:${d.oy}%`}>
+  <div class="crop">
+    <Picture src={d.photo} alt={d.alt} widths={[480, 640]} sizes={sizes} formats={['avif', 'webp']} fallbackFormat="jpg" loading="lazy" decoding="async" />
+  </div>
+</div>

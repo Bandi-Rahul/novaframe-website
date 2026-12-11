@@ -1,0 +1,48 @@
+---
+const { variant = 'full', only } = Astro.props;
+const all = [
+  {
+    id: 'starter', kind: 'Monthly', name: 'Starter Content', prefix: 'from ', price: '₹16,000', suffix: ' / month',
+    items: [
+      '8 short videos (Reels and Shorts) every month',
+      'Scripting, shooting and editing',
+      'Captions, hashtags and posting',
+      'A monthly performance summary',
+    ],
+    cta: 'Ask about Starter Content', href: '/contact/?need=reels',
+  },
+  {
+    id: 'growth', kind: 'Monthly · Includes presenter', name: 'Growth', prefix: 'from ', price: '₹36,000', suffix: ' / month', featured: true,
+    items: [
+      '12 short videos a month, with Dhathri presenting where it fits',
+      'A content calendar, posted on Instagram and YouTube',
+      'Basic Meta ads management',
+      'A monthly report with numbers',
+    ],
+    cta: 'Ask about Growth', href: '/contact/?need=reels&package=growth',
+  },
+  {
+    id: 'presence', kind: 'One time', name: 'Digital Presence', prefix: 'from ', price: '₹24,000', suffix: '',
+    items: [
+      'A 4 to 5 page website that works well on phones',
+      'WhatsApp button and Google Maps built in',
+      'Basic SEO and Google Business Profile setup',
+      'Optional hosting and care from ₹1,000 a month',
+    ],
+    cta: 'Ask about a website', href: '/contact/?need=website',
+  },
+];
+const pkgs = only ? all.filter((p) => only.includes(p.id)) : all;
+---
+<div class={`pkgs${pkgs.length === 2 ? ' two' : ''}`}>
+  {pkgs.map((p) => (
+    <article class={`pkg${p.featured ? ' featured' : ''}`}>
+      <span class="kind">{p.kind}</span>
+      <h3>{p.name}</h3>
+      <div class="price"><small>{p.prefix}</small>{p.price}<small>{p.suffix}</small></div>
+      {variant === 'full' && <ul>{p.items.map((i) => <li>{i}</li>)}</ul>}
+      {variant === 'teaser' && <ul>{p.items.slice(0, 2).map((i) => <li>{i}</li>)}</ul>}
+      <a class={`btn ${p.featured ? '' : 'btn-ghost'}`} href={p.href}>{p.cta}</a>
+    </article>
+  ))}
+</div>

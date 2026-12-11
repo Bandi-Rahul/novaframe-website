@@ -1,0 +1,16 @@
+---
+import { getCollection } from 'astro:content';
+import Portrait from './Portrait.astro';
+
+const team = (await getCollection('team')).sort((a, b) => a.data.order - b.data.order);
+const fullName = (d) => (d.surname ? `${d.name} ${d.surname}` : d.name);
+---
+<ul class="mini">
+  {team.map((m) => (
+    <li>
+      <Portrait member={m} sizes="(max-width: 560px) 30vw, 340px" />
+      <h3>{fullName(m.data)}</h3>
+      <div class="role">{m.data.role}</div>
+    </li>
+  ))}
+</ul>

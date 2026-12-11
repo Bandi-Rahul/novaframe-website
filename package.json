@@ -1,0 +1,46 @@
+{
+  "name": "novaframe-website",
+  "version": "2.0.0",
+  "description": "Video-first marketing agency for local businesses in Andhra Pradesh and Telangana (Telugu, English, Tinglish).",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=22.12.0"
+  },
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro build",
+    "preview": "astro preview",
+    "assets": "node scripts/make-assets.mjs",
+    "check:pages": "node scripts/check-pages.mjs",
+    "check:grep": "node scripts/check-grep.mjs",
+    "check:telugu": "node scripts/check-telugu.mjs",
+    "check:html": "html-validate \"dist/**/*.html\"",
+    "check:links": "linkinator dist --recurse --check-fragments --skip \"^(https://(wa.me|instagram.com|getnovaframe.in)|mailto:)\"",
+    "check": "npm run check:pages && npm run check:grep && npm run check:telugu && npm run check:html && npm run check:links"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Bandi-Rahul/novaframe-website.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "bugs": {
+    "url": "https://github.com/Bandi-Rahul/novaframe-website/issues"
+  },
+  "homepage": "https://github.com/Bandi-Rahul/novaframe-website#readme",
+  "dependencies": {
+    "@astrojs/sitemap": "3.7.7",
+    "@fontsource/anek-telugu": "5.3.1",
+    "@fontsource/hind-guntur": "5.3.1",
+    "astro": "7.3.8"
+  },
+  "devDependencies": {
+    "@resvg/resvg-js": "2.6.2",
+    "html-validate": "11.4.0",
+    "linkinator": "8.1.0",
+    "satori": "0.64.3",
+    "sharp": "0.35.6"
+  }
+}

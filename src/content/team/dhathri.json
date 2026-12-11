@@ -1,0 +1,12 @@
+{
+  "order": 2,
+  "name": "Dhathri",
+  "initial": "D",
+  "role": "Marketing lead and presenter",
+  "bio": "Leads the marketing, writes the scripts, appears on camera and is usually your first point of contact.",
+  "photo": "../../assets/team/dhathri.jpg",
+  "alt": "Dhathri, marketing lead and presenter",
+  "zoom": 2.4,
+  "ox": 46,
+  "oy": 19
+}

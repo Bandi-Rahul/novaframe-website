@@ -1,0 +1,58 @@
+---
+import { CONFIG, waText } from '../config';
+
+const { siteUrl } = CONFIG;
+const { title, description, path, image = '/og/default.png', noindex = false, lang = 'en', jsonld = [] } = Astro.props;
+
+const canonical = new URL(path, siteUrl).href;
+const ogImage = new URL(image, siteUrl).href;
+const sameAs = [
+  CONFIG.instagram && `https://instagram.com/${CONFIG.instagram.replace(/^@/, '')}`,
+].filter(Boolean);
+
+const organization = {
+  '@context': 'https://schema.org',
+  '@type': 'Organization',
+  name: 'Novaframe',
+  description: 'Video-first marketing and websites for local businesses in Andhra Pradesh and Telangana.',
+  url: `${siteUrl}/`,
+  logo: new URL('/logo.png', siteUrl).href,
+  slogan: 'Frame your growth.',
+  knowsAbout: [
+    'Reels and short video production', 'Video editing', 'Social media marketing', 'Social media management',
+    'Meta ads', 'Google Ads', 'Search engine optimisation', 'Website design and development',
+    'Google Business Profile', 'Brand strategy and identity', 'Personal branding', 'Digital marketing strategy',
+  ],
+  areaServed: [
+    { '@type': 'State', name: 'Andhra Pradesh' },
+    { '@type': 'State', name: 'Telangana' },
+  ],
+  founder: ['Hemanth', 'Dhathri', 'Rahul'].map((name) => ({ '@type': 'Person', name })),
+  knowsLanguage: ['te', 'en'],
+  ...(waText && {
+    contactPoint: [{ '@type': 'ContactPoint', telephone: waText, contactType: 'sales', availableLanguage: ['Telugu', 'English'] }],
+  }),
+  ...(CONFIG.email && { email: CONFIG.email }),
+  ...(sameAs.length && { sameAs }),
+  ...(CONFIG.city && { address: { '@type': 'PostalAddress', addressLocality: CONFIG.city, addressCountry: 'IN' } }),
+};
+const graph = [organization, ...jsonld];
+---
+<title>{title}</title>
+<meta name="description" content={description}>
+{noindex ? <meta name="robots" content="noindex, nofollow"> : <link rel="canonical" href={canonical}>}
+<meta property="og:url" content={canonical}>
+<meta property="og:locale" content={lang === 'te' ? 'te_IN' : 'en_IN'}>
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Novaframe">
+<meta property="og:title" content={title}>
+<meta property="og:description" content={description}>
+<meta property="og:image" content={ogImage}>
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Novaframe: Reels and websites for local businesses in Andhra Pradesh and Telangana">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content={title}>
+<meta name="twitter:description" content={description}>
+<meta name="twitter:image" content={ogImage}>
+{graph.map((item) => <script type="application/ld+json" set:html={JSON.stringify(item)} />)}

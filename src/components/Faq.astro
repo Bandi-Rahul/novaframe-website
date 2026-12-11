@@ -1,0 +1,14 @@
+---
+import { faqByIds } from '../data/faq';
+const { ids } = Astro.props;
+const items = faqByIds(ids);
+---
+<div class="faq">
+  {items.map((f) => (
+    <details>
+      <summary>{f.q}</summary>
+      <p>{f.a}</p>
+      {f.te && <p class="te" lang="te">{f.te}</p>}
+    </details>
+  ))}
+</div>

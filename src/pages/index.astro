@@ -1,0 +1,125 @@
+---
+import Base from '../layouts/Base.astro';
+import HeroMedia from '../components/HeroMedia.astro';
+import Packages from '../components/Packages.astro';
+import Process from '../components/Process.astro';
+import TeamMini from '../components/TeamMini.astro';
+import Faq from '../components/Faq.astro';
+import Cta from '../components/Cta.astro';
+import { CONFIG, val } from '../config';
+
+const city = val(CONFIG.city, 'CITY');
+const groups = [
+  { h: 'Video and content', p: 'Reels, short videos and promotional films that we script, shoot and edit, plus the posts and captions that go with them.', href: '/services/reels-and-video/', link: 'Reels and video in detail' },
+  { h: 'Social media and ads', p: 'We build and run your Instagram, Facebook and YouTube, and run paid campaigns on Meta and Google when they make sense for your budget.', href: '/services/#social-media-and-ads', link: 'Social media and ads' },
+  { h: 'Websites and search', p: 'Mobile-friendly websites, set up so people searching nearby can find you on Google Search and Maps.', href: '/services/websites/', link: 'Websites in detail' },
+  { h: 'Brand and strategy', p: 'For new businesses and people building a name: a clear brand, a simple plan and straight advice on where your money is best spent.', href: '/services/#brand-and-strategy', link: 'Brand and strategy' },
+];
+---
+<Base
+  title="Novaframe | Reels and websites for local businesses"
+  description="Novaframe makes Reels, videos and websites for local businesses in Andhra Pradesh and Telangana, in Telugu, English or Tinglish. Free sample Reel."
+>
+  <section class="hero">
+    <div class="wrap">
+      <div>
+        <h1>Your business is great. Let's make sure people <span class="mark">see it.</span></h1>
+        <p class="lede">Novaframe is a three-person team who shoot, edit, present and build websites for local businesses. One team handles your Reels, your site and your posting, so you only explain your business once.</p>
+        <p class="te hero-te" lang="te">మీ బిజినెస్ చాలా బాగుంది. ఇప్పుడు అందరికీ తెలిసేలా చేద్దాం.</p>
+        <p class="loc">Video marketing for local businesses in Andhra Pradesh and Telangana{city && <> · Based in {city}</>}</p>
+        <div class="cta-row">
+          <a class="btn btn-primary" href="/contact/">Get a free sample Reel</a>
+          <a class="btn btn-ghost" href="/services/reels-and-video/#process">See how a month works</a>
+        </div>
+        <p class="fine">We make one sample Reel for you first. No obligation.</p>
+      </div>
+      <HeroMedia />
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <h2 class="resp">Not just our work. <span>Our responsibility.</span></h2>
+      <div class="promises">
+        <div>
+          <h3>One team, start to finish</h3>
+          <p>The people who film and edit your videos are the people you talk to. Nothing gets passed down a chain.</p>
+        </div>
+        <div>
+          <h3>A sample before you commit</h3>
+          <p>We make one Reel for your business first, so you can see our work on your own business before deciding anything.</p>
+        </div>
+        <div>
+          <h3>Straight about results</h3>
+          <p>We can't promise followers or sales. Every month we show you the numbers and tell you what we'd do next.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="what-we-do">
+    <div class="wrap">
+      <div class="sec-head">
+        <h2>Everything your business needs to be seen online</h2>
+        <p class="lede">Video is where we started, and we look after the rest of your marketing too. One team plans it, makes it and reports on it, so nothing gets lost between agencies.</p>
+      </div>
+      <ol class="svc">
+        {groups.map((g) => (
+          <li>
+            <h3>{g.h}</h3>
+            <p>{g.p}</p>
+            <p class="more"><a href={g.href}>{g.link}</a></p>
+          </li>
+        ))}
+      </ol>
+      <p class="svc-note">See all <a href="/services/">our services</a>.</p>
+    </div>
+  </section>
+
+  <section id="services">
+    <div class="wrap">
+      <div class="sec-head">
+        <h2>Pick what your business needs right now</h2>
+        <p class="lede">Prices are starting points. After a short call we confirm the exact price for your business.</p>
+      </div>
+      <Packages variant="teaser" />
+      <p class="more"><a href="/pricing/">See everything included and how payment works</a></p>
+    </div>
+  </section>
+
+  <section id="process">
+    <div class="wrap">
+      <div class="sec-head">
+        <h2>One shoot day covers the whole month</h2>
+        <p class="lede">We film in batches, so we are at your business once a month, not every week.</p>
+      </div>
+      <Process variant="short" />
+      <p class="more"><a href="/services/reels-and-video/#process">See the full month</a></p>
+    </div>
+  </section>
+
+  <section id="team">
+    <div class="wrap">
+      <div class="sec-head">
+        <h2>Three people, one small studio</h2>
+        <p class="lede">We are a young team and we'd rather you know exactly who is working on your business.</p>
+      </div>
+      <TeamMini />
+      <p class="more"><a href="/about/">Meet the team</a></p>
+    </div>
+  </section>
+
+  <section id="faq">
+    <div class="wrap">
+      <div class="faq-layout">
+        <div class="faq-side">
+          <h2>Before you get in touch</h2>
+          <p class="lede">Quick answers to what business owners usually ask us. For anything else, message us on WhatsApp.</p>
+        </div>
+        <Faq ids={['areas', 'languages', 'sample', 'cost', 'visits']} />
+      </div>
+    </div>
+  </section>
+
+  <Cta id="contact" />
+</Base>

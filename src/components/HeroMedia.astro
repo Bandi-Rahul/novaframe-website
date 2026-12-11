@@ -1,0 +1,35 @@
+---
+import { CONFIG } from '../config';
+const { heroVideo, heroPoster } = CONFIG;
+---
+<div class="hero-media">
+  {heroVideo ? (
+    <>
+      <div class="reelframe framed has-video">
+        <video id="hero-video" src={heroVideo} poster={heroPoster || undefined} muted loop playsinline preload="none" aria-label="Novaframe showreel"></video>
+      </div>
+      <button class="pause-btn vid-btn" type="button" id="hero-video-toggle" aria-pressed="false">Play</button>
+      <script>
+        const video = document.getElementById('hero-video');
+        const toggle = document.getElementById('hero-video-toggle');
+        const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        const sync = () => {
+          toggle.textContent = video.paused ? 'Play' : 'Pause';
+          toggle.setAttribute('aria-pressed', video.paused ? 'false' : 'true');
+        };
+        toggle.addEventListener('click', () => (video.paused ? video.play() : video.pause()));
+        video.addEventListener('play', sync);
+        video.addEventListener('pause', sync);
+        if (!reduce) video.play().catch(() => {});
+      </script>
+    </>
+  ) : (
+    <div class="reelframe framed" aria-hidden="true">
+      <svg viewBox="0 0 28 28" fill="none">
+        <path d="M3 10V3h7M18 3h7v7M25 18v7h-7M10 25H3v-7" stroke="currentColor" stroke-width="1.2" stroke-linecap="square"/>
+        <path d="M14 8l1.6 4.4L20 14l-4.4 1.6L14 20l-1.6-4.4L8 14l4.4-1.6z" fill="var(--accent)"/>
+      </svg>
+      <p class="cap">Frame your growth.</p>
+    </div>
+  )}
+</div>
