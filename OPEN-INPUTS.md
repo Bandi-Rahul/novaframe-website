@@ -22,15 +22,8 @@ Everything below needs a decision or a value from the owner. Nothing here is inv
 
 ## Owner-only actions (an agent must not do these)
 
-### `www` certificate error (audit 5.1)
-`www.getnovaframe.in` is a CNAME to `bandi-rahul.github.io`, but HTTPS failed with "certificate hostname does not match" when observed through a corporate proxy on 2026-12-11. Re-check from a normal network first. If it still fails:
-
-1. In the repo, open Settings, then Pages.
-2. Confirm the custom domain is `getnovaframe.in` (this repo's `public/CNAME` also says so).
-3. If the certificate is stale, remove the custom domain, save, add it again and wait for the certificate to be issued.
-4. Tick "Enforce HTTPS".
-
-Do not change DNS for this.
+### ~~`www` certificate error (audit 5.1)~~ Done 2026-12-11
+The GitHub Pages certificate was reissued. It is a Let's Encrypt certificate covering `getnovaframe.in` and `www.getnovaframe.in`, expiring 2027-03-11 (GitHub renews it automatically), and "Enforce HTTPS" is on. `http://www` and `https://www` both redirect (301) to `https://getnovaframe.in/`.
 
 ### Domain renewal and handles
 See CLAUDE.md open items 5 and 6 (auto-renew, trademark search, Instagram and YouTube handle availability).
